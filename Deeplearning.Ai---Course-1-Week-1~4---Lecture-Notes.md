@@ -1,10 +1,3 @@
-# Contents
-Course 1. Week 1.
-Course 1. Week 2.
-Course 1. Week 3.
-Course 1. Week 4.
-
-
 # Course 1. Week 1.
 
 # Course 1. Week 2.
@@ -77,7 +70,9 @@ and measure how well or how badly it did using the loss function, use the `optim
 
 >Your job now is to go through the workbook, try the exercises and see by tweaking the parameters on the neural network or changing the epochs   
    
-## 
+------------------------------------------
+
+
 
 
 
