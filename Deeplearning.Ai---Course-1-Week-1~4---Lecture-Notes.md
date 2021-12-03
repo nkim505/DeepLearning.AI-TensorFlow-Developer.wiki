@@ -148,8 +148,7 @@ nomalization 안했을 때는 10번째에서도 0.95 정도였음.
 
 
 
-# Course 1. Week 3.
-## Enhancing Vision with Convolutional Neural Networks
+# Course 1. Week 3. Enhancing Vision with Convolutional Neural Networks
 ### What are convolutions and pooling?
 
 >  there's a lot of wasted space in each image. While there are only 784 pixels, it will be interesting to see if there was a way that we could condense the image down to the important features that distinguish what makes it a shoe, or a handbag, or a shirt. That's where convolutions come in
@@ -326,11 +325,59 @@ model.fit(training_images, training_labels, epochs=10, callbacks = [callbacks])
 test_loss, test_acc = model.evaluate(test_images, test_labels)
 print(test_acc)
 ```
+### Experiment with filters and pools (Lab 2)
 
-### Quize on Week 3.
+>To try this notebook for yourself, and play with some convolutions, here’s the notebook. Let us know if you come up with any interesting filters of your own! 
 
+[link](https://github.com/https-deeplearning-ai/tensorflow-1-public/blob/main/C1/W3/ungraded_labs/C1_W3_Lab_2_exploring_convolutions.ipynb)
 
-### Assignment on Week 3.
+>As before, spend a little time playing with this notebook. Try different filters, and research different filter types. There's some fun information about them here: https://lodev.org/cgtutor/filtering.html
+
+## Quiz on Week 3.
+
+1. What is a Convolution?
+
+A technique to make images smaller
+A technique to filter out unwanted images
+A technique to make images bigger
+**A technique to isolate features in images**
+
+2. What is a Pooling?
+
+A technique to isolate features in images
+**A technique to reduce the information in an image while maintaining features**
+A technique to combine pictures
+A technique to make images sharper
+
+3. How do Convolutions improve image recognition?
+
+They make the image smaller
+They make processing of images faster
+**They isolate features in images**
+They make the image clearer
+
+4. After passing a 3x3 filter over a 28x28 image, how big will the output be?
+
+28x28
+**26x26**
+25x25
+31x31
+
+5. After max pooling a 26x26 image with a 2x2 filter, how big will the output be?
+
+28x28
+**13x13**
+26x26
+56x56
+
+6. Applying Convolutions on top of our Deep neural network will make training:
+
+**It depends on many factors. It might make your training faster or slower, and a poorly designed Convolutional layer may even be less efficient than a plain DNN!**
+Slower
+Faster
+Stay the same
+
+## Assignment on Week 3.
 
 
 
