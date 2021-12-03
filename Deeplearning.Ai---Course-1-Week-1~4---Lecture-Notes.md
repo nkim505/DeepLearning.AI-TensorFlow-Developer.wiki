@@ -333,7 +333,7 @@ print(test_acc)
 
 >As before, spend a little time playing with this notebook. Try different filters, and research different filter types. There's some fun information about them here: https://lodev.org/cgtutor/filtering.html
 
-## Quiz on Week 3.
+## Quiz
 
 1. What is a Convolution?
 
@@ -377,9 +377,9 @@ Slower
 Faster
 Stay the same
 
-## Assignment on Week 3.
 
-
+# Course 1. Week 4.
+## lectures
 
 
   
