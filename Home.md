@@ -1,1 +1,1 @@
-Welcome to the DeepLearning.AI-TensorFlow-Developer wiki!
+Welcome to the DeepLearning.AI-TensorFlow-Developer Lecture Notes I made!
