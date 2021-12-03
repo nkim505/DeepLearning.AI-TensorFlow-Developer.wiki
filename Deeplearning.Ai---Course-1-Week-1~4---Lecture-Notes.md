@@ -86,7 +86,7 @@ model.fit(training_images, training_labels, epochs = 5
 ```python
 class myCallback(tf.keras.callbacks.Callback):
 def on_epoch_end(self,epoch, logs={}):
-if(logs.get('loss')<0.4:
+if logs.get('loss')<0.4:
 print("\n Loss is low so cancelling training!")
 self.model.stop_training = True
 ```
@@ -113,6 +113,7 @@ model.fit(training_images, training_labels, epochs = 5)
 <br>
 > See how to implement Callbacks (Lab 2)   Experiment with using Callbacks in [this notebook](https://github.com/https-deeplearning-ai/tensorflow-1-public/blob/main/C1/W2/ungraded_labs/C1_W2_Lab_2_callbacks.ipynb) -- work through it to see how they perform!
 <br>
+
 ```python
 class myCallback(tf.keras.callbacks.Callback):
   def on_epoch_end(self, epoch, logs={}):
@@ -148,14 +149,14 @@ nomalization 안했을 때는 10번째에서도 0.95 정도였음.
 
 
 # Course 1. Week 3.
-##Enhancing Vision with Convolutional Neural Networks
+## Enhancing Vision with Convolutional Neural Networks
 ### What are convolutions and pooling?
 
 >  there's a lot of wasted space in each image. While there are only 784 pixels, it will be interesting to see if there was a way that we could condense the image down to the important features that distinguish what makes it a shoe, or a handbag, or a shirt. That's where convolutions come in
 
 convolution과 pooling은 이미 Andrew 강의에서 공부했으므로 자세한 노트하지 않음.
 Convolution과 pooling을 함께 쓰면 매우 powerful해진다.
-
+Convolution은 ` they narrow down the content of the image to focus on specific, distinct, details.`하는 것이다.
 
 > * [Conv2D 설명사이트](https://www.tensorflow.org/api_docs/python/tf/keras/layers/Conv2D)   * [MaxPooling2D 설명 사이트](https://www.tensorflow.org/api_docs/python/tf/keras/layers/MaxPool2D) 
 
@@ -168,4 +169,172 @@ model = tf.keras.models.Sequential([
   tf.keras.layers.Dense(10, activation=tf.nn.softmax)
 ])
 ```
+
+기본적으로 위의 코드에서 아래로 바뀌게 된다.
+
+
+```puthon
+model = tf.keras.models.Sequential([
+  tf.keras.layers.Conv2D(64, (3,3), activation='relu', input_shape=(28,28,1)),
+  tf.keras.layers.MaxPooling2D(2,2),
+  tf.keras.layers.Conv2D(64, (3,3), activation='relu'),
+  tf.keras.layers.MaxPooling2D(2,2),
+  tf.keras.layers.Flatten(input_shape=(28, 28)),
+  tf.keras.layers.Dense(512, activation=tf.nn.relu),
+  tf.keras.layers.Dense(10, activation=tf.nn.softmax)
+])
+```
+
+* `tf.keras.layers.Conv2D(64, (3,3), activation='relu', input_shape=(28,28,1))` : 64개의 필터를 만든다. 필터들은  3x3 이고 활성함수는 relu (즉, 음수 값은 모두 날려버리게). input_shape은 28 x 28 이다.  28 x 28 x 1 을 쓴 이유는  color depth로 single byte를 쓴다는 것을 보여준다. (이 데이터는 회색scale임)
+* `64개의 필터` : 'you might wonder what the 64 filters are. It's a little beyond the scope of this class to define them, but they aren't random. They start with a set of known good filters in a similar way to the pattern fitting that you saw earlier, and the ones that work from that set are learned over time.' 이 필터들은 무작위는 아니고 좋은 필터들의 세트로 시작해서 시간이 지남에 따레 계속 학습됨.
+* 컨볼루션 뉴럴 네트워크 학습 플레이리스트 : [http://bit.ly/2UGa7uH](http://bit.ly/2UGa7uH)
+
+
+### Implementing pooling layers
+* `tf.keras.layers.MaxPooling2D(2,2)` : 2x2pool로 모든 4개의 픽셀마다 가장 큰 1개의 픽셀만 취하게 된다. 
+
+*`tf.keras.layers.Conv2D(64, (3,3), activation='relu'),   
+  tf.keras.layers.MaxPooling2D(2,2)` : 그리고 다른 Cov 레이어와 Pool 레이어가 또 따라온다. 그래서 다른 컨브 학습 필터를 거치고 풀링을 통해 사이즈가 줄어들게 된다.
+
+그래서 이미 Dense 레이어로 넘어갈 때 데이터는 아주아주 simplified 된다.
+
+```python
+model.summary()
+```
+: 모델의 레이어들을 점검하게 해준다. 그리고 컨볼루션하는 이미지들의 여정을 결과 모양과 함께 직접 눈으로 확인할 수 있다. It's important to keep an eye on the output shape column. When you first look at this, it can be a little bit confusing and feel like a bug. After all, isn't the data 28 by 28, so y is the output, 26 by 26. --> 가장 가장자리의 픽셀들은 3x3을 쓸 수 없기 때문에 날아간다. 그렇게 위 아래 옆으로 한 줄씩 못쓰고 없어지기 때문에 28 by 28이 아니라 26 by 26이 된다.
+
+
+### Improving the Fashion classifier with convolutions
+
+### Try it for yourself (Lab 1)   
+[Here](https://github.com/https-deeplearning-ai/tensorflow-1-public/blob/main/C1/W3/ungraded_labs/C1_W3_Lab_1_improving_accuracy_using_convolutions.ipynb)’s the notebook that Laurence was using in that screencast. To make it work quicker, go to the ‘Runtime’ menu, and select ‘Change runtime type’. Then select GPU as the hardware accelerator! <br> Work through it, and try some of the exercises at the bottom! It's really worth spending a bit of time on these because, as before, they'll really help you by seeing the impact of small changes to various parameters in the code. You should spend at least 1 hour on this today!  <br>   Once you’re done, go onto the next video and take a look at some code to build a convolution yourself to visualize how it works!   
+
+### Visualizing the Convolutions and Pooling
+```python
+print(test_labels[:100]
+import matplotlib.pyplot as plt
+f, axarr = plt.subplots(3,4)
+FIRST_IMAGE=0
+SECOND_IMAGE=7
+THIRD_IMAGE=26
+CONVOLUTION_NUMBER = 1
+from tensorflow.keras import models
+layer_outputs = [layer.output for layer in model.layers]
+activation_model = tf.keras.models.Model(inputs = model.input, outputs = layer_outputs)
+for x in range(0,4):
+  f1 = activation_model.predict(test_images[FIRST_IMAGE].reshape(1, 28, 28, 1))[x]
+  axarr[0,x].imshow(f1[0, : , :, CONVOLUTION_NUMBER], cmap='inferno')
+  axarr[0,x].grid(False)
+  f2 = activation_model.predict(test_images[SECOND_IMAGE].reshape(1, 28, 28, 1))[x]
+  axarr[1,x].imshow(f2[0, : , :, CONVOLUTION_NUMBER], cmap='inferno')
+  axarr[1,x].grid(False)
+  f3 = activation_model.predict(test_images[THIRD_IMAGE].reshape(1, 28, 28, 1))[x]
+  axarr[2,x].imshow(f3[0, : , :, CONVOLUTION_NUMBER], cmap='inferno')
+  axarr[2,x].grid(False)
+```
+
+**here are some exercises to consider by tweaking codes**
+
+1. Try editing the convolutions(below). Change the 32s to either 16 or 64. What impact will this have on accuracy and/or training time.
+--> accuracy는 16에서 0.9825, 64에서 0.9850으로 올라갔다. fillter가 32일 때 제일 높게 나왔다. 계산시간은 16에서가 제일 빠를 것 같은데, 정확히 재본 것이 아니라서 모르겠다.
+2. Remove the final Convolution. What impact will this have on accuracy or training time?
+--> Convolution이 2개일 때는 test acc = 0.9922 인데 1개로 줄어들면 test acc 도 조금 떨어진다.
+3. How about adding more Convolutions? What impact do you think this will have? Experiment with it.
+--> 오히려 test acc 가 조금 줄어들었다. (아래 표3 참고)
+4. Remove all Convolutions but the first. What impact do you think this will have? Experiment with it.
+5. In the previous lesson you implemented a callback to check on the loss function and to cancel training once it hit a certain amount. See if you can implement that here! 
+--> ok. got it.
+
+```python
+#The convolution
+import tensorflow as tf
+print(tf.__version__)
+mnist = tf.keras.datasets.mnist
+(training_images, training_labels), (test_images, test_labels) = mnist.load_data()
+training_images=training_images.reshape(60000, 28, 28, 1)
+training_images=training_images / 255.0
+test_images = test_images.reshape(10000, 28, 28, 1)
+test_images=test_images/255.0
+model = tf.keras.models.Sequential([
+  tf.keras.layers.Conv2D(32, (3,3), activation='relu', input_shape=(28, 28, 1)),
+  tf.keras.layers.MaxPooling2D(2, 2),
+  tf.keras.layers.Flatten(),
+  tf.keras.layers.Dense(128, activation='relu'),
+  tf.keras.layers.Dense(10, activation='softmax')
+])
+model.compile(optimizer='adam', loss='sparse_categorical_crossentropy', metrics=['accuracy'])
+model.fit(training_images, training_labels, epochs=10)
+test_loss, test_acc = model.evaluate(test_images, test_labels)
+print(test_acc)
+```
+
+**표로 결과 정리**
+1. change the number of fillter   
+
+|Conv 갯수|Conv fillter 갯수|epochs|traim acc|test acc|
+|------|---|---|---|---|
+|2|16|10|0.9968|0.9899|
+|2|32|10|<span style="color:red">0.9977</span>|<span style="color:red">0.9922</span>|
+|2|64|10|0.9972|0.9916|
+
+2. delete final conv   
+
+|Conv 갯수|Conv fillter 갯수|epochs|traim acc|test acc|
+|------|---|---|---|---|
+|1|32|10|<span style="color:red">0.9980</span>|0.9876|
+|2|32|10|0.9977|<span style="color:red">0.9922</span>|
+
+3. add more conv layer   
+
+|Conv 갯수|Conv fillter 갯수|epochs|traim acc|test acc|
+|------|---|---|---|---|
+|1|32|10|<span style="color:red">0.9980</span>|0.9876|
+|2|32|10|0.9977|<span style="color:red">0.9922</span>|
+|3|32|10|0.9925|0.9851|
+
+5. 
+```python
+import tensorflow as tf
+print(tf.__version__)
+
+class myCallback(tf.keras.callbacks.Callback):
+  def on_epoch_end(self, epoch, logs={}):
+    if logs.get('accuracy') > 0.995:
+      print("\nArrived to 99.5% accuracy so cancelling training!")
+      self.model.stop_training = True
+
+mnist = tf.keras.datasets.mnist
+(training_images, training_labels), (test_images, test_labels) = mnist.load_data()
+training_images=training_images.reshape(60000, 28, 28, 1)
+training_images=training_images / 255.0
+test_images = test_images.reshape(10000, 28, 28, 1)
+test_images=test_images/255.0
+
+callbacks = myCallback()
+
+model = tf.keras.models.Sequential([
+  tf.keras.layers.Conv2D(32, (3,3), activation='relu', input_shape=(28, 28, 1)),
+  tf.keras.layers.MaxPooling2D(2, 2),
+  tf.keras.layers.Conv2D(32, (3,3), activation='relu'),
+  tf.keras.layers.MaxPooling2D(2,2),
+  tf.keras.layers.Flatten(),
+  tf.keras.layers.Dense(128, activation='relu'),
+  tf.keras.layers.Dense(10, activation='softmax')
+])
+model.compile(optimizer='adam', loss='sparse_categorical_crossentropy', metrics=['accuracy'])
+model.fit(training_images, training_labels, epochs=10, callbacks = [callbacks])
+test_loss, test_acc = model.evaluate(test_images, test_labels)
+print(test_acc)
+```
+
+### Quize on Week 3.
+
+
+### Assignment on Week 3.
+
+
+
+
+  
+ 
 
