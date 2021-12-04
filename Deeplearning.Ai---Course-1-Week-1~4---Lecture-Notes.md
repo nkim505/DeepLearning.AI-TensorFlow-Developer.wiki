@@ -380,8 +380,105 @@ Stay the same
 
 # Course 1. Week 4.
 ## lectures
+### Understanding ImageGenerator   
+
+```python
+from tensorflow.keras.preprocessing.image
+import ImageDataGenerator
+
+#<train generator>
+#It's a common mistake that people point the generator at the sub-directory.
+#It will fail in that circumstance. You should always point it at the directory
+#that contains sub-directories that contain your images.
+
+train_dagagen = ImageDataGenerator(rescale=1./255)
+train_generator = train_datagen.flow_from_directory(
+train_dir, #subdirectory 아니고 directory로 제대로 설정
+target_size=(300,300), #트레이닝을 위해 input data가 모두 같은 size여야 한다. 그래서 이 옵션 넣어서 로드할 때 알아서 맞춰줄 수 있다.
+batch_size = 128, #이미지들은 트레이닝과 벨리데이션에서 batch로 제공된다.
+class_mode = 'binary')
+
+#<validation generator>
+#training dategen과 동일하지만 한 가지! test images들이 들어있는 subdirectory를 지니고 있는 validation directory를 points at한다.
+test_dagagen = ImageDataGenerator(rescale=1./255)
+validation_generator = test_datagen.flow_from_directory(
+validation_dir,  #이 부분에서 차이!! (역시나 subdirectory아니고 directory로 설정해주어야한다.)
+target_size=(300,300),
+batch_size=32,
+class_mode ='binary')
+```
+
+### Defining a ConvNet to use complex images
+
+```python
+# Here is the code
+model = tf.keras.models.Sequential([
+  tf.keras.layers.Conv2D(16, (3,3), activation='relu', input_shape=(300, 300, 3)), #298,298,16,448(param)
+  tf.keras.layers.MaxPooling2D(2, 2), #149,149,16,0
+  tf.keras.layers.Conv2D(32, (3,3), activation='relu'), #147,147,32,4640
+  tf.keras.layers.MaxPooling2D(2,2), #73,73,32,0
+  tf.keras.layers.Conv2D(64, (3,3), activation='relu'), #71,71,64,18496
+  tf.keras.layers.MaxPooling2D(2,2), #35,35,64,0
+  tf.keras.layers.Flatten(), #78400,,,0
+  tf.keras.layers.Dense(512, activation='relu'), #512,,,40141312
+  tf.keras.layers.Dense(1, activation='sigmoid') #binary에서 쓰기 편리하다. #1,513
+])
+
+#total params: 40,165,409
+#trainable params:40,165,409
+#nontrainable params:0
+```
+
+### Training the ConvNet with fit_generator
+
+```python
+from tensorflow.keras.optimizers import RMSprop
+
+model.compile(loss = 'binary_crossentropy',
+    optimizer = RMSprop(lr=0.001),
+    metrics = ['acc'])
+```
+
+* now we gonna use `model.fit_generator`, not model.fit : 때문에 우리는 데이터셋 대신에 a generator를 사용할 것이다. (앞서서 본 이미지 제너레이터)
+
+```python
+history = model.fit_generator(
+    train_generator, #training direc에서 이미지들을 끌어온다.
+    steps_per_epoch = 8, #전체 batch 묶음이 몇 개 인가. 1024개의 train 이미지를 128개씩 묶어서 1 batch로 가져오니까 8개 묶음이다.
+    epochs = 15, #트레이닝 epochs
+    validation_data = validation_generator, #validation set도 어디서 가져오는지 정한다.
+    validation_steps = 8, #256개의 validation이미지고 32개씩 묶어서 1 batch를 가져와서 8개 묶음으로 만든다.
+                          #'handle them in batches of 32 so we will do 8 steps'
+    verbose =2 # how much to display while training is going on
+)
+```
 
 
-  
- 
+* Once the model is trained, you will, of course, want to do some predictions on the model.
+
+```python
+import numpy as np
+from google.colab import files
+from keras.preprocessing import image
+
+uploaded = files.upload()
+
+for fn in uploaded.keys():
+
+    #predicting images
+    path= '/content/' + fn
+    img = image.load_img(path,target_size=(300,300)) #인풋이미지 사이즈가 트레니이할 때와 같게 맞추기
+    x=image.img_to_array(img)
+    x=np.expand_dims(x,axis=0)
+
+    images=np.vstack([x])
+    classes = model.predict(image, batch_size=10)
+    print(classes[0])
+    if classes[0]>0.5:
+        print(fn+"is a human")
+    else:
+        print(fn + "is a horse")
+```
+
+### Walking through developing a ConvNet
 
