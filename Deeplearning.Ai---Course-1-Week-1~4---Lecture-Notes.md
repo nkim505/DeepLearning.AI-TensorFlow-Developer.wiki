@@ -1,7 +1,8 @@
 # Course 1. Week 1.
-
+## Lectures
+## Quiz
 # Course 1. Week 2.
-
+## Lectures
 ```python
 fashion_mnist = keras.datasets.fashion_mnist
 (train_images, train_labels), (test_images, test_labels) = fashion_mnist.load_data()
@@ -148,7 +149,8 @@ nomalization 안했을 때는 10번째에서도 0.95 정도였음.
 
 
 
-# Course 1. Week 3. Enhancing Vision with Convolutional Neural Networks
+# Course 1. Week 3. <br> Enhancing Vision with Convolutional Neural Networks
+## Lectures
 ### What are convolutions and pooling?
 
 >  there's a lot of wasted space in each image. While there are only 784 pixels, it will be interesting to see if there was a way that we could condense the image down to the important features that distinguish what makes it a shoe, or a handbag, or a shirt. That's where convolutions come in
