@@ -117,5 +117,7 @@ True
 
 # Course 1. Week 3.
 ## Lectures
-### 
+> you'll learn how to implement transfer learning and use it to get your models to not only train faster but also get higher accuracy. 
+
+###  
 
