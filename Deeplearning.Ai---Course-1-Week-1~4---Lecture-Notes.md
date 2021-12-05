@@ -484,3 +484,49 @@ for fn in uploaded.keys():
 
 ### Walking through developing a ConvNet
 
+### Experiment with the horse or human classifier (Lab 1) 
+[**Lab link**](https://github.com/https-deeplearning-ai/tensorflow-1-public/blob/main/C1/W4/ungraded_labs/C1_W4_Lab_1_image_generator_no_validation.ipynb)
+
+### Adding automatic validation to test accuracy
+
+### Get hands-on and use validation (Lab 2)
+[**Lab link**](https://github.com/https-deeplearning-ai/tensorflow-1-public/blob/main/C1/W4/ungraded_labs/C1_W4_Lab_2_image_generator_with_validation.ipynb)
+
+### Exploring the impact of compressing images
+* 이미지를 더 작게 줄였을 때의 영향 확인하기
+>So we had quite a few convolutional layers to reduce the images down to condensed features. Now, this of course can slow down the training. So let's take a look at what would happen if we change it to a 150 by a 150 for the images to have a quarter of the overall data and to see what the impact would be.
+
+뒷모습의 파란드레스 여자를 150 by 150 픽셀로 줄인 사진에서는 말로 인식하는 오류가 나타남.
+
+> But now, she isn't. This is a great example  of the importance of measuring your training data against a large validation set, inspecting where it got it wrong and seeing what you can do to fix it. Using this smaller set is much cheaper to train, but then errors like this woman with her back turned and her legs obscured by the dress will happen, because we don't have that data in the training set. That's a nice hint about how to edit your dataset for the best effect in training.
+
+즉 train 세트를 더 늘려줘야한다는 이야기인가??
+
+
+### Get Hands-on with compacted images (Lab 3)
+[**Lab link**](https://github.com/https-deeplearning-ai/tensorflow-1-public/blob/main/C1/W4/ungraded_labs/C1_W4_Lab_3_compacted_images.ipynb)
+
+## Quiz
+
+1. Using Image Generator, how do you label images?   
+It’s based on the directory the image is contained in
+2. What method on the Image Generator is used to normalize the image?   
+rescale
+3. How did we specify the training size for the images?   
+The target_size parameter on the training generator
+4. When we specify the input_shape to be (300, 300, 3), what does that mean?   
+Every Image will be 300x300 pixels, with 3 bytes to define color
+5. If your training data is close to 1.000 accuracy, but your validation data isn’t, what’s the risk here?   
+You’re overfitting on your training data
+6. Convolutional Neural Networks are better for classifying images like horses and humans because   
+(1) In these images, the features may be in different parts of the frame
+(2) There’s a wide variety of horses
+(3) There’s a wide variety of humans
+**(4) All of the above**
+7. After reducing the size of the images, the training results were different. Why?   
+(1)There was more condensed information in the images
+(2)The training was faster
+(3)There was less information in the images
+**(4)We removed some convolutions to handle the smaller images***
+
+
