@@ -1,7 +1,7 @@
-# Course 1. Week 1.
+# Week 1.
 ## Lectures
 ## Quiz
-# Course 1. Week 2.
+# Week 2.
 ## Lectures
 ```python
 fashion_mnist = keras.datasets.fashion_mnist
@@ -149,7 +149,7 @@ nomalization 안했을 때는 10번째에서도 0.95 정도였음.
 
 
 
-# Course 1. Week 3. <br> Enhancing Vision with Convolutional Neural Networks
+# Week 3. <br> Enhancing Vision with Convolutional Neural Networks
 ## Lectures
 ### What are convolutions and pooling?
 
@@ -380,7 +380,7 @@ Faster
 Stay the same
 
 
-# Course 1. Week 4.
+# Week 4.
 ## lectures
 ### Understanding ImageGenerator   
 
