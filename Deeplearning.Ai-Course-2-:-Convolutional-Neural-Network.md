@@ -180,7 +180,7 @@ model.compile(optimizer = RMSprop(learning_rate=0.0001),
               metrics = ['accuracy'])
 ```
 
-# Using dropouts!
+### Using dropouts!
 Another useful tool to explore at this point is the Dropout. 
 > The idea behind Dropouts is that they remove a random number of neurons in your neural network. This works very well for two reasons: The first is that neighboring neurons often end up with similar weights, which can lead to overfitting, so dropping some out at random can remove this. The second is that often a neuron can over-weigh the input from a neuron in the previous layer, and can over specialize as a result. Thus, dropping out can break the neural network out of this potential bad habit!    Check out Andrew's terrific video explaining dropouts here:   https://www.youtube.com/watch?v=ARq74QuavAo
 
@@ -209,6 +209,7 @@ history = model.fit_generator(
                     #등등
                     verbose = 2)
 ```
+
 근데, 이렇게 코드를 실행하면 overfitting되어 vali set 결과는 낮은 값으로 계속 분산하는 걸 볼 수 있다.
 이미 전이학습된 모델을 사용했는데 과적합이 일어났다. 이런 과적합을 
 이것을 해결하기 위한 방법 중 하나가, 신경망에서 임의의 수의 뉴런을 제거하는 **dropout**
@@ -260,6 +261,226 @@ https://colab.research.google.com/github/https-deeplearning-ai/tensorflow-1-publ
 1. Which is the correct line of code for adding Dropout of 20% of neurons using TensorFlow
 -> tf.keras.layers.Dropout(0.2),
 
+### Error Found
+* `Callback error: '>' not supported between instances of 'NsoneType' and 'float'`   
+->  use logs.get('accuracy') inplace of logs.get('acc')
+
 # Week 4.
 ## Lectures
-###
+> So in this week, you get to play with this cool new data set and use it to practice implementing building multi-class classifiers in TensorFlow. Please dive in.
+
+### Introducing the Rock-Paper-Scissors dataset
+http://www.laurencemoroney.com/rock-paper-scissors-dataset/
+>Rock Paper Scissors is a dataset containing 2,892 images of diverse hands in Rock/Paper/Scissors poses. It is licensed CC By 2.0 and available for all purposes, but it’s intent is primarily for learning and research.
+
+>Rock Paper Scissors contains images from a variety of different hands,  from different races, ages and genders, posed into Rock / Paper or Scissors and labelled as such. You can download the training set here, and the test set here. These images have all been generated using CGI techniques as an experiment in determining if a CGI-based dataset can be used for classification against real images. I also generated a few images that you can use for predictions. You can find them here.
+
+>Note that all of this data is posed against a white background.   Each image is 300×300 pixels in 24-bit color
+
+### Explore multi-class with Rock Paper Scissors dataset
+```python
+# 1st change
+train_datagen = ImageDataGenerator(rescale=1./255) 
+train_generator = train_datagen.flow_from_directory(train_dir,
+                                                    target_size=(300, 300),
+                                                    batch_size=128,
+                                                    class_mode='categorical')
+
+# Next change
+model =tf.keras.models.Sequential([
+
+    tf.keras.layers.Dense(3, activation = 'softmax')])
+ 
+# activation = 'softmax' -> 하나의 사진이 3가지 경우에 대해서 0-1 사이의 확률로 표시된다.
+# 예) Rock: 0.001, Paper: 0.647, Scissors: 0.352
+
+
+# Final change
+from tensorflow.keras.optimizers import RMSprop
+
+model.compile(loss ='categorical_crossentropy', #loss func을 바꿔준다. scarse categoricall crossentropy도 있다.
+              optimizer=RMSprop(lr=0.001),
+              metrics = ['acc'] )
+```
+
+### Lab1: multi_class_classifier
+link: https://github.com/https-deeplearning-ai/tensorflow-1-public/blob/main/C2/W4/ungraded_lab/C2_W4_Lab_1_multi_class_classifier.ipynb
+
+```python
+
+# 먼저, get the data
+# rps training set
+!gdown --id 1DYVMuV2I_fA6A3er-mgTavrzKuxwpvKV
+  
+# rps testing set
+!gdown --id 1RaodrRK1K03J_dGiLu8raeUynwmIbUaM
+
+# import 라이브러리들 & 데이터 zip 풀기
+import os
+import zipfile
+
+local_zip = './rps.zip'
+zip_ref = zipfile.ZipFile(local_zip, 'r')
+zip_ref.extractall('tmp/rps-train')
+zip_ref.close()
+
+local_zip = './rps-test-set.zip'
+zip_ref = zipfile.ZipFile(local_zip, 'r')
+zip_ref.extractall('tmp/rps-test')
+zip_ref.close()
+
+# 하위 파일들 보기
+base_dir = 'tmp/rps-train/rps'
+
+rock_dir = os.path.join(base_dir, 'rock')
+paper_dir = os.path.join(base_dir, 'paper')
+scissors_dir = os.path.join(base_dir, 'scissors')
+
+print('total training rock images:', len(os.listdir(rock_dir)))
+print('total training paper images:', len(os.listdir(paper_dir)))
+print('total training scissors images:', len(os.listdir(scissors_dir)))
+
+rock_files = os.listdir(rock_dir)
+print(rock_files[:10])
+
+# 플롯으로 어떻게 생겼는지 보기
+%matplotlib inline
+
+import matplotlib.pyplot as plt
+import matplotlib.image as mpimg
+
+pic_index = 2
+
+next_rock = [os.path.join(rock_dir, fname) 
+                for fname in rock_files[pic_index-2:pic_index]]
+next_paper = [os.path.join(paper_dir, fname) 
+                for fname in paper_files[pic_index-2:pic_index]]
+next_scissors = [os.path.join(scissors_dir, fname) 
+                for fname in scissors_files[pic_index-2:pic_index]]
+
+for i, img_path in enumerate(next_rock+next_paper+next_scissors):
+  #print(img_path)
+  img = mpimg.imread(img_path)
+  plt.imshow(img)
+  plt.axis('Off')
+  plt.show()
+
+# 모델 만들어서 돌리기
+import tensorflow as tf
+import keras_preprocessing
+from keras_preprocessing import image
+from keras_preprocessing.image import ImageDataGenerator
+
+TRAINING_DIR = "tmp/rps-train/rps"
+training_datagen = ImageDataGenerator(
+      rescale = 1./255,
+	    rotation_range=40,
+      width_shift_range=0.2,
+      height_shift_range=0.2,
+      shear_range=0.2,
+      zoom_range=0.2,
+      horizontal_flip=True,
+      fill_mode='nearest')
+
+VALIDATION_DIR = "tmp/rps-test/rps-test-set"
+validation_datagen = ImageDataGenerator(rescale = 1./255)
+
+train_generator = training_datagen.flow_from_directory(
+	TRAINING_DIR,
+	target_size=(150,150),
+	class_mode='categorical',
+  batch_size=126
+)
+
+validation_generator = validation_datagen.flow_from_directory(
+	VALIDATION_DIR,
+	target_size=(150,150),
+	class_mode='categorical',
+  batch_size=126
+)
+
+model = tf.keras.models.Sequential([
+    # Note the input shape is the desired size of the image 150x150 with 3 bytes color
+    # This is the first convolution
+    tf.keras.layers.Conv2D(64, (3,3), activation='relu', input_shape=(150, 150, 3)),
+    tf.keras.layers.MaxPooling2D(2, 2),
+    # The second convolution
+    tf.keras.layers.Conv2D(64, (3,3), activation='relu'),
+    tf.keras.layers.MaxPooling2D(2,2),
+    # The third convolution
+    tf.keras.layers.Conv2D(128, (3,3), activation='relu'),
+    tf.keras.layers.MaxPooling2D(2,2),
+    # The fourth convolution
+    tf.keras.layers.Conv2D(128, (3,3), activation='relu'),
+    tf.keras.layers.MaxPooling2D(2,2),
+    # Flatten the results to feed into a DNN
+    tf.keras.layers.Flatten(),
+    tf.keras.layers.Dropout(0.5),
+    # 512 neuron hidden layer
+    tf.keras.layers.Dense(512, activation='relu'),
+    tf.keras.layers.Dense(3, activation='softmax')
+])
+
+
+model.summary()
+
+model.compile(loss = 'categorical_crossentropy', optimizer='rmsprop', metrics=['accuracy'])
+
+history = model.fit(train_generator, epochs=25, steps_per_epoch=20, validation_data = validation_generator, verbose = 1, validation_steps=3)
+
+model.save("rps.h5")
+
+# acc결과 그래프로 그리기
+import matplotlib.pyplot as plt
+acc = history.history['accuracy']
+val_acc = history.history['val_accuracy']
+loss = history.history['loss']
+val_loss = history.history['val_loss']
+
+epochs = range(len(acc))
+
+plt.plot(epochs, acc, 'r', label='Training accuracy')
+plt.plot(epochs, val_acc, 'b', label='Validation accuracy')
+plt.title('Training and validation accuracy')
+plt.legend(loc=0)
+plt.figure()
+
+
+plt.show()
+
+paper_files = os.listdir(paper_dir)
+print(paper_files[:10])
+
+scissors_files = os.listdir(scissors_dir)
+print(scissors_files[:10])
+
+```
+
+### What have we seen so far?
+> You're coming to the end of Course 2, and you've come a long way! From first principles in understanding how ML works, to using a DNN to do basic computer vision, and then beyond into Convolutions.   With Convolutions, you then saw how to extract features from an image, and you saw the tools in TensorFlow and Keras to build with Convolutions and Pooling as well as handling complex, multi-sized images.   Through this you saw how overfitting can have an impact on your classifiers, and explored some strategies to avoid it, including Image Augmentation, Dropouts, Transfer Learning and more. To wrap things up, this week you've looked at the considerations in your code that you need for moving towards multi-class classification! 
+
+## Quiz
+1. Thediagram for traditional programming had Rules and Data In, but what came out?
+-> Answers
+
+1. Why does the DNN for Fashion MNIST have 10 output neurons?
+-> The dataset has 10 classes
+
+1. What is a Convolution?
+-> A technique to extract features from an image
+
+1. Applying Convolutions on top of a DNN will have what impact on training?
+-> It depends on many factors. It might make your training faster or slower, and a poorly designed Convolutional layer may even be less efficient than a plain DNN!
+
+1. What method on an ImageGenerator is used to normalize the image?
+-> rescale
+
+1. When using Image Augmentation with the ImageDataGenerator, what happens to your raw image data on-disk.
+-> Nothing
+
+1. Can you use Image augmentation with Transfer Learning?
+-> Yes. It's pre-trained layers that are frozen. So you can augment your images as you train the bottom layers of the DNN with them
+
+1. When training for multiple classes what is the Class Mode for Image Augmentation?
+-> class_mode='categorical'
+
