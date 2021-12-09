@@ -464,3 +464,16 @@ lil.ai enter
 
 * link: https://colab.research.google.com/github/https-deeplearning-ai/tensorflow-1-public/blob/adding_C3/C3/W4/assignment/C3_W4_Assignment.ipynb
 * solution: https://colab.research.google.com/github/https-deeplearning-ai/tensorflow-1-public/blob/adding_C3/C3/W4/assignment/C3_W4_Assignment_Solution.ipynb
+
+## Wrap up - week 4.
+> Over the last four weeks you've gotten a grounding in how to do Natural Language processing with TensorFlow and Keras. You went from first principles -- basic Tokenization and Padding of text to produce data structures that could be used in a Neural Network.   You then learned about embeddings, and how words could be mapped to vectors, and words of similar semantics given vectors pointing in a similar direction, giving you a mathematical model for their meaning, which could then be fed into a deep neural network for classification.   From there you started learning about sequence models, and how they help deepen your understanding of sentiment in text by not just looking at words in isolation, but also how their meanings change when they qualify one another.   You wrapped up by taking everything you learned and using it to build a poetry generator!   This is just a beginning in using TensorFlow for natural language processing. I hope it was a good start for you, and you feel equipped to go to the next level!
+
+* 해석: 지난 4주 동안 TensorFlow 및 Keras를 사용하여 자연어 처리를 수행하는 방법에 대한 기초를 얻었습니다. 신경망에서 사용할 수 있는 데이터 구조를 생성하기 위해 텍스트의 기본 토큰화 및 패딩이라는 첫 번째 원칙에서 출발했습니다.
+
+그런 다음 임베딩에 대해 배웠고 단어가 벡터에 매핑되는 방법과 유사한 방향을 가리키는 벡터가 제공되는 유사한 의미의 단어를 통해 의미에 대한 수학적 모델을 제공하고 분류를 위해 심층 신경망에 입력할 수 있습니다.
+
+거기에서 시퀀스 모델에 대해 배우기 시작했고, 단어를 개별적으로 살펴보는 것이 아니라 단어가 서로를 수식할 때 의미가 어떻게 변하는지 살펴봄으로써 텍스트의 감정에 대한 이해를 심화하는 데 도움이 되는 방법을 배우기 시작했습니다.
+
+배운 모든 것을 시 생성기를 구축하는 데 사용하여 마무리했습니다!
+
+이것은 자연어 처리를 위해 TensorFlow를 사용하는 시작에 불과합니다. 좋은 시작이 되었기를 바라며 다음 단계로 나아갈 준비가 되었다고 생각합니다! 
