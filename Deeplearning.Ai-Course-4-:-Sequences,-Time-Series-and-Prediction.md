@@ -1,12 +1,59 @@
 # Week 1. Sequences and Prediction
+## Lectures
+### Train, validation and test sets
+* Fixed partitioning: We typically want to split the time series into a training period, a validation period and a test period.
+
+- Here's where you can experiment to find the right architecture for training. And work on it and your hyper parameters, until you get the desired performance, measured using the validation set. Often, once you've done that, you can retrain using both the training and validation data. And then test on the test period to see if your model will perform just as well. And if it does, then you could take the unusual step of retraining again, using also the test data. But why would you do that? Well, it's because the test data is the closest data you have to the current point in time. And as such it's often the strongest signal in determining future values. If your model is not trained using that data, too, then it may not be optimal. 
+
+* roll-forward partitioning: We start with a short training period, and we gradually increase it, say by one day at a time, or by one week at a time. At each iteration, we train the model on a training period. And we use it to forecast the following day, or the following week, in the validation period. 
+
+### Metrics for evaluating performance
+
+```python
+errors = forecasts - actual
+mse = np.square(errors).mean() # mean squared error
+rmse = np.sqrt(mse) # root mean squared error
+mae = np.abs(error).mean() # mean absolute error / also called the main absolute deviation or mad / 절대값이 큰 값에게 그렇게 많은 페널라이즈를 부여하지 않는다(마치 mean squared error 가 하는 것 처럼)
+mape = # mean absolute percentage error  / mean ratio between 에러의 절대값 and value의 절대값
+
+```
+* 업무에 따라서 MAE나 MSE를 쓰는 것을 선호할 수도 있다.
+- 예를 들어서 큰 에러가 위험할 가능성이 있다고 하고 그런 큰 에러들이 cost하게 되면 MSE를 쓰는 게 선호될 수 있다.
+- 하지만 나의 gain과 loss가 에러 사이즈에 단지 비례한다고 하면, MAE가 낫다.
+* mape: value들과 비교한 에러의 사이즈에 대한 인사이트를 준다. (this gives an idea of the size of the errors compared to the values.)
+
+### Moving average and differencing
+
+* 이동 평균(MA) : 설정한 Averaging Window (예를 들어 30일, 1년) 안에서 평균값을 취한다. 
+
+* 차분: series(t) - series(t-365) 해서 추세와 트렌드를 사라지게 만듬. 이후에 Moving average를 구함. 이것은 오리지널 시계열 데이터의 MA가 아닌 차분된 시계열 데이터의 이동평균임.
+* To get the final forecasts for the original time series, we just need to add back the value at time T minus 365 : 오리지널 시계열 데이터 추정을 하기 위해서 마지막으로 A_(t-365) 값을 다시 더해줘야한다.
+* ** Forcast = moving average of defferenced series + series(t-365)**
+
+* 다시 뺐던 값을 넣어주니까 어느 정도 노이즈는 다시 생겼다. 그러면,   Where does that noise come from?   Well, that's coming from the past values that we added back into our forecasts
+-->  we can improve these forecasts by also removing the past noise using a moving average on that. If we do that, we get much smoother forecasts. 
+* 이 예측을 더 낫게 만들기 위해서 과거 노이즈를 지움으로써 더 스무스한 예측선을 만들어낼 수 있다.
+
+* ** Forcast = trailing MA of differenced series + centered MA of past series(t-365)**
+
+>  In fact, since the series is generated, we can compute that a perfect model will give a mean absolute error of about four due to the noise. Apparently, with this approach, we're not too far from the optimal. Keep this in mind before you rush into deep learning. Simple approaches sometimes can work just fine.
+
+### Trailing versus centered windows (후행창과 중앙창?)
+> Note that when we use the trailing window when computing the moving average of present values from t minus 32, t minus one. But when we use a centered window to compute the moving average of past values from one year ago, that's t minus one year minus five days, to t minus one year plus five days. Then moving averages using centered windows can be more accurate than using trailing windows. But we can't use centered windows to smooth present values since we don't know future values. However, to smooth past values we can afford to use centered windows. 
 
 
-# Week 1. Deep Neural Network for Time Series
 
 
-# Week 1. Recurrent Neural Networks for Time Series
 
 
-# Week 1. Real-world time series data
+
+
+# Week 2. Deep Neural Network for Time Series
+
+
+# Week 3. Recurrent Neural Networks for Time Series
+
+
+# Week 4. Real-world time series data
 
 
