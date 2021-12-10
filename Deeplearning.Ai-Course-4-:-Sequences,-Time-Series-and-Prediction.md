@@ -42,11 +42,20 @@ mape = # mean absolute percentage error  / mean ratio between 에러의 절대�
 > Note that when we use the trailing window when computing the moving average of present values from t minus 32, t minus one. But when we use a centered window to compute the moving average of past values from one year ago, that's t minus one year minus five days, to t minus one year plus five days. Then moving averages using centered windows can be more accurate than using trailing windows. But we can't use centered windows to smooth present values since we don't know future values. However, to smooth past values we can afford to use centered windows. 
 
 
+## Quiz
+1. What is an example of a Univariate time series?    hour by hour temperature
+1. What is an example of a Multivariate time series?    Hour by hour weather 
+1. What is imputed data?    A projection of unknown (usually past or missing) data
+1. A sound wave is a good example of time series data    T
+1. What is Seasonality?    A regular change in shape of the data
+1. What is a trend?    An overall direction for data regardless of direction
+1. In the context of time series, what is noise?    
+1. What is autocorrelation?    Data that follows a predictable shape, even if the scale is different
+1. What is a non-stationary time series?    One that has a disruptive event breaking trend and seasonality 
 
-
-
-
-
+## Optional Assignment - Create and predict synthetic data
+* link: https://colab.research.google.com/github/https-deeplearning-ai/tensorflow-1-public/blob/adding_C4/C4/W1/assignment/C4_W1_Assignment.ipynb
+* solution: https://colab.research.google.com/github/https-deeplearning-ai/tensorflow-1-public/blob/adding_C4/C4/W1/assignment/C4_W1_Assignment_Solution.ipynb
 
 # Week 2. Deep Neural Network for Time Series
 
