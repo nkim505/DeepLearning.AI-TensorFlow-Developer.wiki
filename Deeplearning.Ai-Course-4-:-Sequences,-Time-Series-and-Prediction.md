@@ -58,6 +58,12 @@ mape = # mean absolute percentage error  / mean ratio between 에러의 절대�
 * solution: https://colab.research.google.com/github/https-deeplearning-ai/tensorflow-1-public/blob/adding_C4/C4/W1/assignment/C4_W1_Assignment_Solution.ipynb
 
 # Week 2. Deep Neural Network for Time Series
+## Lectures
+### Sequence bias
+> Sequence bias is when the order of things can impact the selection of things. For example, if I were to ask you your favorite TV show, and listed "Game of Thrones", "Killing Eve", "Travellers" and "Doctor Who" in that order, you're probably more likely to select 'Game of Thrones' as you are familiar with it, and it's the first thing you see. Even if it is equal to the other TV shows. So, when training data in a dataset, we don't want the sequence to impact the training in a similar way, so it's good to shuffle them up. 
+한국어로, 시퀀스 편향??? 인가
+
+###
 
 
 # Week 3. Recurrent Neural Networks for Time Series
