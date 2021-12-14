@@ -96,6 +96,16 @@ x_valid = series[split_time:]
 9. If you want to amend the learning rate of the optimizer on the fly, after each epoch, what do you do?
 - Use a LearningRateScheduler object in the callbacks namespace and assign that to the callback 
 
+## Wrap up
+> You've now explored time series data, and seen how to split it into training and validation sets for training a DNN.
+> But sequence data tends to work better with RNNs, so next week you're going to look at training a model using RNNs and LSTMs on this data to see what happens!
+
+## Optional Assignment - Predict with a DNN (해보기)
+> In class you saw how to split a dataset, and how to start training a DNN using it. For this exercise you’ll create your own synthetic dataset -- I’ve plotted a chart for what it should look like, see if you can figure out the parameters that get this series.   Once you have your series, you’ll create a DNN to predict values for that series
+
+* link: https://colab.research.google.com/github/https-deeplearning-ai/tensorflow-1-public/blob/adding_C4/C4/W2/assignment/C4_W2_Assignment.ipynb
+* solution: https://colab.research.google.com/github/https-deeplearning-ai/tensorflow-1-public/blob/adding_C4/C4/W2/assignment/C4_W2_Assignment_Solution.ipynb
+
 # Week 3. Recurrent Neural Networks for Time Series
 ## Lectures
 ###
