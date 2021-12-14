@@ -63,10 +63,44 @@ mape = # mean absolute percentage error  / mean ratio between 에러의 절대�
 > Sequence bias is when the order of things can impact the selection of things. For example, if I were to ask you your favorite TV show, and listed "Game of Thrones", "Killing Eve", "Travellers" and "Doctor Who" in that order, you're probably more likely to select 'Game of Thrones' as you are familiar with it, and it's the first thing you see. Even if it is equal to the other TV shows. So, when training data in a dataset, we don't want the sequence to impact the training in a similar way, so it's good to shuffle them up. 
 한국어로, 시퀀스 편향??? 인가
 
+## Quiz
+1.
+질문 1
+What is a windowed dataset?
+- A fixed-size subset of a time series.
+
+2. What does ‘drop_remainder=true’ do?
+- It ensures that all rows in the data window are the same length by cropping data
+
+3. What’s the correct line of code to split an n column window into n-1 columns for features and 1 column for a label
+- dataset = dataset.map(lambda window: (window[:-1], window[-1:]))
+
+
+4. What does MSE stand for?
+- Mean Squared error
+5. What does MAE stand for?
+- Mean Absolute Error
+6. If time values are in time[], series values are in series[] and we want to split the series into training and validation at time 1000, what is the correct code?
+
+time_train = time[:split_time]
+
+x_train = series[:split_time]
+
+time_valid = time[split_time:]
+
+x_valid = series[split_time:]
+7. If you want to inspect the learned parameters in a layer after training, what’s a good technique to use?
+- Assign a variable to the layer and add it to the model using that variable. Inspect its properties after training
+8. How do you set the learning rate of the SGD optimizer? 
+- Use the lr property
+9. If you want to amend the learning rate of the optimizer on the fly, after each epoch, what do you do?
+- Use a LearningRateScheduler object in the callbacks namespace and assign that to the callback 
+
+# Week 3. Recurrent Neural Networks for Time Series
+## Lectures
 ###
 
 
-# Week 3. Recurrent Neural Networks for Time Series
 
 
 # Week 4. Real-world time series data
