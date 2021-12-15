@@ -108,7 +108,19 @@ x_valid = series[split_time:]
 
 # Week 3. Recurrent Neural Networks for Time Series
 ## Lectures
-###
+### LSTM lecture link
+* https://www.coursera.org/lecture/nlp-sequence-models/long-short-term-memory-lstm-KXoay
+## Quiz
+1. If X is the standard notation for the input to an RNN, what are the standard notations for the outputs?
+*
+1. 
+* 
+1. 
+* 
+1. 
+* 
+1. 
+* 
 
 
 
