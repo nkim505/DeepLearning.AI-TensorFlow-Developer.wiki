@@ -110,20 +110,35 @@ x_valid = series[split_time:]
 ## Lectures
 ### LSTM lecture link
 * https://www.coursera.org/lecture/nlp-sequence-models/long-short-term-memory-lstm-KXoay
+
+
 ## Quiz
 1. If X is the standard notation for the input to an RNN, what are the standard notations for the outputs?
-*
-1. 
-* 
-1. 
-* 
-1. 
-* 
-1. 
-* 
+* Y(hat) and H
+1. What is a sequence to vector if an RNN has 30 cells numbered 0 to 29
+* The Y(hat) for the last cell
+1. What does a Lambda layer in a neural network do?
+* Allows you to execute arbitrary code while training
+1. What does the axis parameter of tf.expand_dims do?
+* Defines the dimension index at which you will expand the shape of the tensor 
+1. A new loss function was introduced in this module, named after a famous statistician. What is it called?
+* Huber loss
+1. What’s the primary difference between a simple RNN and an LSTM
+* In addition to the H output, LSTMs have a cell state that runs across all cells 
+1. If you want to clear out all temporary variables that tensorflow might have from previous sessions, what code do you run?
+* tf.keras.backend.clear_session()  
+1. What happens if you define a neural network with these two layers?
+* Your model will fail because you need return_sequences=True after the first LSTM layer
 
+## Wrap up
+> Now that you've built on your DNNs with RNNs and LSTMs, it's time to put it all together using CNNs and some real world data.  Next week you'll do that, exploring prediction of sunspot data from a couple of hundred years worth of measurements!
+RNN과 LSTM으로 DNN을 구축했으미로 이제 CNN과 실제 데이터로 모든 것을 통합할 것이다.   다음 주에서는 흑점 데이터로 예측해보면서 배우겠다.
 
+## Assignment -Mean Absolute Error (해보기)
+> In class you learned about RNNs and LSTMs for prediction, as well as a simple methodology to pick a decent learning rate for the stochastic gradient descent optimizer. In this exercise you’ll take a synthetic data set and write the code to pick the learning rate and then train on it to get an MAE of < 3
 
+* link: https://colab.research.google.com/github/https-deeplearning-ai/tensorflow-1-public/blob/25_august_2021_fixes/C4/W3/assignment/C4_W3_Assignment.ipynb
+* solution: https://colab.research.google.com/github/https-deeplearning-ai/tensorflow-1-public/blob/25_august_2021_fixes/C4/W3/assignment/C4_W3_Assignment_Solution.ipynb
 
 # Week 4. Real-world time series data
 
