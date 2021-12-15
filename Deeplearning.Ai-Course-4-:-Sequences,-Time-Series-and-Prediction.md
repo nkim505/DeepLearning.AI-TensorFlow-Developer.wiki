@@ -141,5 +141,8 @@ RNN과 LSTM으로 DNN을 구축했으미로 이제 CNN과 실제 데이터로 �
 * solution: https://colab.research.google.com/github/https-deeplearning-ai/tensorflow-1-public/blob/25_august_2021_fixes/C4/W3/assignment/C4_W3_Assignment_Solution.ipynb
 
 # Week 4. Real-world time series data
-
+## Lectures
+### Convolutional neural networks course
+* link: https://www.coursera.org/learn/convolutional-neural-networks/home/welcome
+### 
 
