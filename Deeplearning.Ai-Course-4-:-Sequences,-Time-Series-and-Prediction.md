@@ -144,5 +144,16 @@ RNN과 LSTM으로 DNN을 구축했으미로 이제 CNN과 실제 데이터로 �
 ## Lectures
 ### Convolutional neural networks course
 * link: https://www.coursera.org/learn/convolutional-neural-networks/home/welcome
-### 
+### More on batch sizing (Mini Batch Gradient Descent(C2W2L01))
+* link: https://www.youtube.com/watch?v=4qJaSmvhxi8
+### lab1. LSTM
+* link: https://github.com/https-deeplearning-ai/tensorflow-1-public/blob/main/C4/W4/ungraded_labs/C4_W4_Lab_1_LSTM.ipynb
+### Train and tune the model
+#### 모델을 훈련시키고 다시 조정하면서 거치는 과정
+* `window_size 변경`: 20->132 주기가 11년 정도 되어보여서 주기를 커버하는 정도로 윈도우 사이즈를 변경해 본다.   <br> -> 결과: MAE 더 나빠짐. 효과 없었다. <br> -> 이유? : 윈도우에 시즌 하나를 꽉 채워서 넣을 필요는 없다. (we dont need a full season in our window). 데이터 기간을 더 확대해서 보면 안에도 시즌 1개 안에도 무수히 많은 노이즈가 있고, 이 노이즈의 길이가 한 20 정도 되어 보임
+* `window_size 변경2` + `split_time 늘임` : 20 -> 30, 1000 -> 3500. 보니까 train 데이터가 1000 이고 validation이 더 많아서 충분한 train data 가 없었던 것 같다.  <br>  -> 결과: MAE가 더 작게 나와서 효과가 있었다.  <br>  -> 더 향상시킬 수 있을까?
+* `뉴런네트워크 디자인을 수정`: 3 layers of 10, 10, and 1 neurons -> 30, 15, 1   <br> ->  결과: 약간 이 전의 상황으로 돌아갔다. MAE가 도리어 올라감.   <br> -> 다시 10, 10, 1로 돌려놓음
+* `learning_rate 수정(tweak tweak tweak~)`: MAE getting a little smaller
+
+### Prediction
 
