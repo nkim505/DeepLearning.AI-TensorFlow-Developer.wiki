@@ -156,4 +156,25 @@ RNN과 LSTM으로 DNN을 구축했으미로 이제 CNN과 실제 데이터로 �
 * `learning_rate 수정(tweak tweak tweak~)`: MAE getting a little smaller
 
 ### Prediction
+### Lab 2, lab 3
+* Sunspot notebook : https://colab.research.google.com/github/https-deeplearning-ai/tensorflow-1-public/blob/adding_C4/C4/W4/ungraded_labs/C4_W4_Lab_2_Sunspots.ipynb#scrollTo=PrktQX3hKYex
+*  a version of the notebook that uses only DNN: https://github.com/https-deeplearning-ai/tensorflow-1-public/blob/main/C4/W4/ungraded_labs/C4_W4_Lab_3_DNN_only.ipynb
+
+## Quiz
+1. How do you add a 1 dimensional convolution to your model for predicting time series data?
+* Use a Conv1D layer type
+1. What’s the input shape for a univariate time series to a Conv1D? 
+* [None, 1]
+1. You used a sunspots dataset that was stored in CSV. What’s the name of the Python library used to read CSVs?
+* CSV
+1. If your CSV file has a header that you don’t want to read into your dataset, what do you execute before iterating through the file using a ‘reader’ object?
+* next(reader)
+1. When you read a row from a reader and want to cast column 2 to another data type, for example, a float, what’s the correct syntax?
+* float(row[2]) 
+1. What was the sunspot seasonality?
+* **11 or 22 years depending on who you ask**
+1. After studying this course, what neural network type do you think is best for predicting time series like our sunspots dataset?
+* A combination of all of the above
+1. Why is MAE a good analytic for measuring accuracy of predictions for time series?
+* It doesn’t heavily punish larger errors like square errors do
 
